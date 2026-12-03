@@ -1,0 +1,6 @@
+estudio/dados/
+prova/a-ponte/*-clipe/
+prova/ia/*.log
+__pycache__/
+*.pyc
+prova/ia/gera.out

@@ -1,0 +1,66 @@
+{
+ "id": "c1",
+ "titulo": "O aviso",
+ "lugar": "rua de pedra da vila, chuva forte",
+ "acao": "Close no rosto dela ouvindo a sirene. O cachorro late para o lado do rio.",
+ "segundos": 4.0,
+ "quadros": 96,
+ "fps": 24,
+ "lente_mm": 85.0,
+ "camera": {
+  "de": [
+   0.0,
+   -3.2,
+   1.6
+  ],
+  "ate": [
+   0.0,
+   -2.8,
+   1.6
+  ],
+  "olha": [
+   0.0,
+   0.0,
+   1.55
+  ],
+  "olha_ate": [
+   0.0,
+   0.0,
+   1.55
+  ]
+ },
+ "tamanho_do_plano": "close",
+ "figurantes": [
+  {
+   "nome": "entregadora",
+   "altura": 1.65,
+   "de": [
+    0.0,
+    0.0
+   ],
+   "para": [
+    0.0,
+    0.0
+   ],
+   "arco": 0
+  },
+  {
+   "nome": "cachorro",
+   "altura": 0.55,
+   "de": [
+    0.6,
+    0.3
+   ],
+   "para": [
+    0.6,
+    0.3
+   ],
+   "arco": 0
+  }
+ ],
+ "arquivos": {
+  "quadro": "c1-quadro.png",
+  "vazio": "c1-vazio.png",
+  "clipe": "c1-clipe/"
+ }
+}

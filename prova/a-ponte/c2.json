@@ -1,0 +1,66 @@
+{
+ "id": "c2",
+ "titulo": "A corrida até a ponte",
+ "lugar": "fim da rua, a ponte de pedra aparece ao fundo",
+ "acao": "Os dois correm para longe da câmera, rumo à ponte.",
+ "segundos": 5.0,
+ "quadros": 120,
+ "fps": 24,
+ "lente_mm": 24.0,
+ "camera": {
+  "de": [
+   0.0,
+   -6.0,
+   3.5
+  ],
+  "ate": [
+   0.0,
+   -3.0,
+   3.0
+  ],
+  "olha": [
+   0.0,
+   8.0,
+   0.5
+  ],
+  "olha_ate": [
+   0.0,
+   8.0,
+   0.5
+  ]
+ },
+ "tamanho_do_plano": "aberto, de trás",
+ "figurantes": [
+  {
+   "nome": "entregadora",
+   "altura": 1.65,
+   "de": [
+    0.0,
+    -1.0
+   ],
+   "para": [
+    0.0,
+    6.0
+   ],
+   "arco": 0
+  },
+  {
+   "nome": "cachorro",
+   "altura": 0.55,
+   "de": [
+    0.8,
+    -0.5
+   ],
+   "para": [
+    0.8,
+    6.8
+   ],
+   "arco": 0
+  }
+ ],
+ "arquivos": {
+  "quadro": "c2-quadro.png",
+  "vazio": "c2-vazio.png",
+  "clipe": "c2-clipe/"
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "titulo": "A ponte (exemplo)",
+ "personagens": [
+  {
+   "nome": "Entregadora",
+   "fatos": [
+    "jaqueta amarela",
+    "mochila térmica vermelha",
+    "cabelo preso, tênis brancos"
+   ],
+   "ficha": "",
+   "travada": false
+  },
+  {
+   "nome": "Cachorro",
+   "fatos": [
+    "vira-lata caramelo",
+    "orelha esquerda dobrada",
+    "coleira azul"
+   ],
+   "ficha": "",
+   "travada": false
+  }
+ ],
+ "cenas": [
+  {
+   "id": "c1",
+   "titulo": "O aviso",
+   "acao": "Close no rosto dela ouvindo a sirene. O cachorro late para o lado do rio.",
+   "plano": "close",
+   "segundos": 4,
+   "notas": "",
+   "quadro": "prova/a-ponte/c1-quadro.png",
+   "lugar_img": "",
+   "aprovada": false,
+   "estudio": {}
+  },
+  {
+   "id": "c2",
+   "titulo": "A corrida até a ponte",
+   "acao": "Os dois correm para longe da câmera, rumo à ponte.",
+   "plano": "aberto, de trás",
+   "segundos": 5,
+   "notas": "",
+   "quadro": "prova/a-ponte/c2-quadro.png",
+   "lugar_img": "",
+   "aprovada": false,
+   "estudio": {}
+  },
+  {
+   "id": "c3",
+   "titulo": "O salto",
+   "acao": "Vista de lado: ela salta o buraco e o cachorro salta logo à frente. O salto passa o buraco com folga.",
+   "plano": "médio, de lado",
+   "segundos": 3,
+   "notas": "",
+   "quadro": "prova/a-ponte/c3-quadro.png",
+   "lugar_img": "",
+   "aprovada": false,
+   "estudio": {}
+  },
+  {
+   "id": "c4",
+   "titulo": "Do outro lado",
+   "acao": "Ela se ajoelha sem fôlego e abraça o cachorro. Atrás, a ponte termina de cair.",
+   "plano": "médio, dois personagens",
+   "segundos": 5,
+   "notas": "",
+   "quadro": "prova/a-ponte/c4-quadro.png",
+   "lugar_img": "",
+   "aprovada": false,
+   "estudio": {}
+  }
+ ],
+ "final": {
+  "maquete": "prova/maquete-a-ponte.mp4",
+  "cortes": {}
+ }
+}

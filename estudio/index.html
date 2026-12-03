@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estúdio do filme · maquete-vira-filme</title>
+<style>
+:root{--fundo:#0c0c10;--painel:#15151b;--linha:#26262f;--texto:#ececf1;--fraco:#9a9aa8;--am:#FACC15;--ok:#4ade80}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+nav{border-right:1px solid var(--linha);padding:18px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+nav h1{font-size:16px;margin:0 0 14px;display:flex;gap:8px;align-items:center}
+nav h1 i{width:10px;height:10px;background:var(--am);display:inline-block;border-radius:2px}
+nav label{font-size:12px;color:var(--fraco)}
+nav input{width:100%}
+nav button.aba{all:unset;cursor:pointer;padding:8px 10px;border-radius:8px;display:flex;gap:10px;align-items:center}
+nav button.aba b{width:22px;height:22px;border-radius:6px;background:var(--linha);display:grid;place-items:center;font-size:12px}
+nav button.aba[aria-current=true]{background:var(--painel)}
+nav button.aba[aria-current=true] b{background:var(--am);color:#000}
+nav .rodape{margin-top:auto;font-size:12px;color:var(--fraco)}
+main{padding:26px 30px;max-width:1200px}
+h2{font-size:28px;margin:0 0 4px}
+.sub{color:var(--fraco);margin:0 0 20px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.cartao{background:var(--painel);border:1px solid var(--linha);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.cartao img,.cartao video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#000}
+.vazio{aspect-ratio:16/9;border:1px dashed var(--linha);border-radius:8px;display:grid;place-items:center;color:var(--fraco);font-size:13px;cursor:pointer}
+input,textarea,select{background:#0f0f14;color:var(--texto);border:1px solid var(--linha);border-radius:8px;padding:7px 9px;font:inherit}
+textarea{width:100%;min-height:60px;resize:vertical}
+button.b{background:var(--am);color:#000;border:0;border-radius:8px;padding:8px 12px;font-weight:600;cursor:pointer}
+button.s{background:transparent;color:var(--texto);border:1px solid var(--linha);border-radius:8px;padding:6px 10px;cursor:pointer}
+.linha{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.selo{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--linha)}
+.selo.ok{background:var(--am);color:#000}
+.cena{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.passo{background:var(--painel);border:1px solid var(--linha);border-radius:12px;padding:16px;margin-bottom:14px}
+.passo h3{margin:0 0 6px}
+pre{white-space:pre-wrap;background:#0f0f14;border:1px solid var(--linha);border-radius:8px;padding:10px;font-size:13px;max-height:320px;overflow:auto}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ab .esc{outline:3px solid var(--am)}
+.aviso{color:var(--fraco);font-size:13px}
+@media (max-width:760px){body{grid-template-columns:1fr}nav{position:static;height:auto}.cena,.ab{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <h1><i></i>Estúdio do filme</h1>
+  <label>Projeto</label>
+  <input id="titulo" aria-label="Nome do filme">
+  <div style="height:10px"></div>
+  <button class="aba" data-aba="personagens"><b>1</b>Personagens</button>
+  <button class="aba" data-aba="cenas"><b>2</b>Cenas</button>
+  <button class="aba" data-aba="estudio"><b>3</b>Estúdio</button>
+  <button class="aba" data-aba="final"><b>4</b>Filme final</button>
+  <button class="aba" data-aba="metodo"><b>?</b>Método e prompts</button>
+  <div class="rodape" id="salvo">●&nbsp;pronto</div>
+</nav>
+<main id="tela"></main>
+<input type="file" id="escolhe" hidden>
+<script>
+const $=s=>document.querySelector(s), esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let P=null, M=null, aba="personagens", tSalva=null;
+const midia=c=>!c?"":(c.match(/\.(mp4|mov|webm|m4v)$/i)?`<video src="/${esc(c)}" controls muted preload="metadata"></video>`:`<img src="/${esc(c)}" alt="">`);
+async function carrega(){P=await (await fetch("/api/projeto")).json();M=await (await fetch("/api/metodo")).json();
+  P.personagens??=[];P.cenas??=[];P.final??={};$("#titulo").value=P.titulo||"";mostra();}
+function salva(){clearTimeout(tSalva);$("#salvo").textContent="● salvando…";tSalva=setTimeout(async()=>{
+  const r=await fetch("/api/projeto",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(P)});
+  const j=await r.json();$("#salvo").textContent=j.ok?`● salvo às ${j.salvo}`:`● erro: ${j.erro}`;},400);}
+function sobe(aceita){return new Promise(res=>{const e=$("#escolhe");e.accept=aceita;e.value="";e.onchange=async()=>{
+  const f=e.files[0];if(!f)return res(null);$("#salvo").textContent="● enviando…";
+  const r=await fetch("/api/arquivo?nome="+encodeURIComponent(f.name),{method:"POST",body:f});const j=await r.json();
+  if(!j.ok){alert(j.erro);return res(null)}res(j.caminho)};e.click()});}
+async function copia(t,btn){await navigator.clipboard.writeText(t);if(btn){const o=btn.textContent;btn.textContent="Copiado ✓";setTimeout(()=>btn.textContent=o,1400)}}
+$("#titulo").oninput=e=>{P.titulo=e.target.value;salva()};
+document.querySelectorAll(".aba").forEach(b=>b.onclick=()=>{aba=b.dataset.aba;mostra()});
+function mostra(){document.querySelectorAll(".aba").forEach(b=>b.setAttribute("aria-current",b.dataset.aba===aba));
+  ({personagens,cenas,estudio,final,metodo})[aba]();}
+// ---------- 1. Personagens ----------
+function personagens(){
+  $("#tela").innerHTML=`<h2>Personagens</h2><p class="sub">${P.personagens.length} personagem(ns), ${P.personagens.filter(p=>p.travada).length} com ficha travada. Uma ficha por pessoa, bicho ou criatura; trave quando for a definitiva.</p>
+  <div class="grade">${P.personagens.map((p,i)=>`<div class="cartao">
+    ${p.ficha?midia(p.ficha):`<div class="vazio" data-sobe="${i}">+ ficha (frente, costas, rosto)</div>`}
+    <input value="${esc(p.nome)}" data-campo="nome" data-i="${i}" aria-label="nome">
+    <textarea data-campo="fatos" data-i="${i}" placeholder="3 fatos que valem em toda cena, um por linha">${esc((p.fatos||[]).join("\n"))}</textarea>
+    <div class="linha"><label><input type="checkbox" data-trava="${i}" ${p.travada?"checked":""}> Ficha travada</label>
+    <button class="s" data-sobe="${i}">Trocar ficha</button><button class="s" data-tira="${i}">Remover</button></div></div>`).join("")}
+    <div class="cartao"><div class="vazio" id="novoP">+ novo personagem</div></div></div>`;
+  $("#novoP").onclick=()=>{P.personagens.push({nome:"Novo personagem",fatos:[],ficha:"",travada:false});salva();mostra()};
+  document.querySelectorAll("[data-campo]").forEach(e=>e.oninput=()=>{const p=P.personagens[e.dataset.i];
+    p[e.dataset.campo]=e.dataset.campo==="fatos"?e.value.split("\n").filter(Boolean):e.value;salva()});
+  document.querySelectorAll("[data-trava]").forEach(e=>e.onchange=()=>{P.personagens[e.dataset.trava].travada=e.checked;salva();mostra()});
+  document.querySelectorAll("[data-sobe]").forEach(e=>e.onclick=async()=>{const c=await sobe("image/*");if(c){P.personagens[e.dataset.sobe].ficha=c;salva();mostra()}});
+  document.querySelectorAll("[data-tira]").forEach(e=>e.onclick=()=>{if(confirm("Remover este personagem?")){P.personagens.splice(e.dataset.tira,1);salva();mostra()}});
+}
+// ---------- 2. Cenas ----------
+function cenas(){
+  const tot=P.cenas.reduce((s,c)=>s+(+c.segundos||0),0);
+  $("#tela").innerHTML=`<h2>Cenas</h2><p class="sub">${P.cenas.length} cenas · ${tot} s no total. Cada cena: o quadro cinza da maquete e a foto do lugar. Aprove a lista toda antes de gerar qualquer vídeo.</p>
+  ${P.cenas.map((c,i)=>`<div class="cartao" style="margin-bottom:14px">
+    <div class="linha"><span class="selo ${c.aprovada?"ok":""}">${i+1}</span><input style="flex:1" value="${esc(c.titulo)}" data-c="titulo" data-i="${i}" aria-label="título">
+    <input style="width:90px" value="${esc(c.plano||"")}" placeholder="plano" data-c="plano" data-i="${i}" aria-label="plano">
+    <input type="number" style="width:70px" min="1" max="10" value="${c.segundos||5}" data-c="segundos" data-i="${i}" aria-label="segundos"> s
+    <label><input type="checkbox" data-apr="${i}" ${c.aprovada?"checked":""}> aprovada</label>
+    <button class="s" data-mv="${i}" data-d="-1" aria-label="subir">↑</button><button class="s" data-mv="${i}" data-d="1" aria-label="descer">↓</button></div>
+    <textarea data-c="acao" data-i="${i}" placeholder="o que acontece">${esc(c.acao)}</textarea>
+    <div class="cena"><div><div class="aviso">Quadro da maquete</div>${c.quadro?midia(c.quadro):""}<button class="s" data-up="quadro" data-i="${i}">${c.quadro?"Trocar":"+ quadro cinza"}</button></div>
+    <div><div class="aviso">Foto do lugar</div>${c.lugar_img?midia(c.lugar_img):""}<button class="s" data-up="lugar_img" data-i="${i}">${c.lugar_img?"Trocar":"+ foto do lugar"}</button></div></div>
+    <textarea data-c="notas" data-i="${i}" placeholder="notas (ex.: close no rosto nos 2 primeiros segundos)">${esc(c.notas)}</textarea></div>`).join("")}
+  <button class="b" id="novaC">+ nova cena</button>`;
+  $("#novaC").onclick=()=>{P.cenas.push({id:"c"+(P.cenas.length+1)+"-"+Date.now()%1000,titulo:"Nova cena",acao:"",segundos:5,plano:"",notas:"",estudio:{}});salva();mostra()};
+  document.querySelectorAll("[data-c]").forEach(e=>e.oninput=()=>{P.cenas[e.dataset.i][e.dataset.c]=e.type==="number"?+e.value:e.value;salva()});
+  document.querySelectorAll("[data-apr]").forEach(e=>e.onchange=()=>{P.cenas[e.dataset.apr].aprovada=e.checked;salva();mostra()});
+  document.querySelectorAll("[data-up]").forEach(e=>e.onclick=async()=>{const c=await sobe("image/*,video/*");if(c){P.cenas[e.dataset.i][e.dataset.up]=c;salva();mostra()}});
+  document.querySelectorAll("[data-mv]").forEach(e=>e.onclick=()=>{const i=+e.dataset.mv,j=i+ +e.dataset.d;if(j<0||j>=P.cenas.length)return;[P.cenas[i],P.cenas[j]]=[P.cenas[j],P.cenas[i]];salva();mostra()});
+}
+// ---------- 3. Estúdio ----------
+function promptClipe(c){
+  const herois=P.personagens.map((p,k)=>`Imagem ${k+1}: ${p.nome} (a ficha). ${(p.fatos||[]).join("; ")}.`).join("\n");
+  const acao=/salt|cai|corr|queda|pul/i.test(c.acao||"");
+  return acao?`Uma tomada de um filme com atores reais, filmada numa câmera de cinema de verdade. Hiper-realista. Nada de animação ou cara de videogame. O vídeo começa na imagem inicial e continua dela.\n${herois}\n${c.acao}\n[movimento por movimento, com peso e velocidade reais]. Aos [N] segundos, [o grande momento].\nCÂMERA: [lente e movimento]. Plano: ${c.plano||"[plano]"}. Borrão de movimento real, grão fino.\nSOM: [os sons]. Sem música. Sem fala. Sem texto na tela. Duração: ${c.segundos||5} s.`
+  :`Uma tomada de um filme com atores reais, filmada numa câmera de cinema de verdade. Hiper-realista. Nada de animação ou cara de videogame.\nO QUE É CADA REFERÊNCIA\n- Vídeo 1: maquete cinza. Use SÓ para a câmera, o enquadramento e o tempo. As figuras cinzas são bonecos de marcação: não copie o jeito deles.\n${herois}\n- Última imagem: o lugar e o visual.\nA ATUAÇÃO\n${c.acao}\n[pés, braços, respiração, rosto, roupa]. Plano: ${c.plano||"[plano]"}.\nCÂMERA: [lente], [profundidade de campo], borrão de movimento real, grão fino.\nSOM: [os sons do lugar]. Sem música. Sem fala. Sem texto na tela. Duração: ${c.segundos||5} s.`;
+}
+function estudio(){
+  $("#tela").innerHTML=`<h2>Estúdio</h2><p class="sub">Por cena: duas opções de quadro inicial (escolha uma), o clipe, a tira de conferência e as notas. "Copiar o prompt do clipe" monta o pedido com as fichas e a ação. Ação grande (salto, queda, corrida) sai pelo quadro inicial; close sai com a maquete como referência de câmera.</p>
+  ${P.cenas.map((c,i)=>{const s=c.estudio??={};return `<div class="cartao" style="margin-bottom:16px">
+    <div class="linha"><span class="selo ${s.ok?"ok":""}">${i+1}</span><b style="flex:1">${esc(c.titulo)}</b>
+    <button class="s" data-cp="${i}">Copiar o prompt do clipe</button><label><input type="checkbox" data-ok="${i}" ${s.ok?"checked":""}> clipe aprovado</label></div>
+    <div class="ab">${["a","b"].map(o=>`<div><div class="aviso">Quadro inicial ${o.toUpperCase()}</div>
+      <div class="${s.escolha===o?"esc":""}">${s["ini_"+o]?midia(s["ini_"+o]):`<div class="vazio" data-us="ini_${o}" data-i="${i}">+ opção ${o.toUpperCase()}</div>`}</div>
+      ${s["ini_"+o]?`<div class="linha"><button class="s" data-pick="${o}" data-i="${i}">${s.escolha===o?"✓ escolhida":"Escolher"}</button><button class="s" data-us="ini_${o}" data-i="${i}">Trocar</button></div>`:""}</div>`).join("")}</div>
+    <div class="cena"><div><div class="aviso">Clipe</div>${s.clipe?midia(s.clipe):""}<button class="s" data-us="clipe" data-i="${i}">${s.clipe?"Trocar":"+ clipe"}</button></div>
+    <div><div class="aviso">Tira de conferência (ferramentas/filme.py tira)</div>${s.tira?midia(s.tira):""}<button class="s" data-us="tira" data-i="${i}">${s.tira?"Trocar":"+ tira"}</button></div></div>
+    <textarea data-nota="${i}" placeholder="notas do clipe: o que refazer">${esc(s.notas)}</textarea></div>`}).join("")||`<p class="aviso">Crie as cenas na aba 2 primeiro.</p>`}`;
+  document.querySelectorAll("[data-cp]").forEach(e=>e.onclick=()=>copia(promptClipe(P.cenas[e.dataset.cp]),e));
+  document.querySelectorAll("[data-ok]").forEach(e=>e.onchange=()=>{P.cenas[e.dataset.ok].estudio.ok=e.checked;salva();mostra()});
+  document.querySelectorAll("[data-pick]").forEach(e=>e.onclick=()=>{P.cenas[e.dataset.i].estudio.escolha=e.dataset.pick;salva();mostra()});
+  document.querySelectorAll("[data-us]").forEach(e=>e.onclick=async()=>{const c=await sobe("image/*,video/*");if(c){P.cenas[e.dataset.i].estudio[e.dataset.us]=c;salva();mostra()}});
+  document.querySelectorAll("[data-nota]").forEach(e=>e.oninput=()=>{P.cenas[e.dataset.nota].estudio.notas=e.value;salva()});
+}
+// ---------- 4. Final ----------
+function final(){
+  const F=P.final;F.cortes??={};
+  const lista=()=>P.cenas.filter(c=>(F.cortes[c.id]||{}).usa!==false&&c.estudio&&c.estudio.clipe)
+    .map(c=>{const k=F.cortes[c.id]||{};return `${c.estudio.clipe}   # ${c.titulo}${k.de||k.ate?` (de ${k.de||0} s até ${k.ate||"o fim"})`:""}`}).join("\n");
+  $("#tela").innerHTML=`<h2>Filme final</h2><p class="sub">O filme montado, a maquete inteira e a lista de cortes. Marque o que entra; "Copiar a lista" dá o lista.txt para <code>ferramentas/filme.py junta</code>.</p>
+  <div class="cena"><div class="cartao"><b>Filme</b>${F.filme?midia(F.filme):""}<button class="s" data-uf="filme">${F.filme?"Trocar":"+ filme montado"}</button></div>
+  <div class="cartao"><b>Maquete inteira</b>${F.maquete?midia(F.maquete):""}<button class="s" data-uf="maquete">${F.maquete?"Trocar":"+ maquete"}</button></div></div>
+  <h3>Lista de cortes</h3>${P.cenas.map(c=>{const k=F.cortes[c.id]??={usa:true};return `<div class="linha" style="margin-bottom:6px">
+    <label style="width:260px"><input type="checkbox" data-usa="${c.id}" ${k.usa!==false?"checked":""}> ${esc(c.titulo)}</label>
+    de <input type="number" step="0.1" style="width:80px" data-k="de" data-id="${c.id}" value="${k.de??""}"> até <input type="number" step="0.1" style="width:80px" data-k="ate" data-id="${c.id}" value="${k.ate??""}"> s
+    <span class="aviso">${c.estudio&&c.estudio.clipe?"clipe ok":"sem clipe"}</span></div>`}).join("")}
+  <button class="b" id="cpL">Copiar a lista</button>`;
+  document.querySelectorAll("[data-uf]").forEach(e=>e.onclick=async()=>{const c=await sobe("video/*");if(c){F[e.dataset.uf]=c;salva();mostra()}});
+  document.querySelectorAll("[data-usa]").forEach(e=>e.onchange=()=>{F.cortes[e.dataset.usa].usa=e.checked;salva()});
+  document.querySelectorAll("[data-k]").forEach(e=>e.oninput=()=>{F.cortes[e.dataset.id][e.dataset.k]=e.value===""?null:+e.value;salva()});
+  $("#cpL").onclick=e=>copia(lista(),e.target);
+}
+// ---------- Método ----------
+function metodo(){
+  P.prompts??={};
+  $("#tela").innerHTML=`<h2>Método e prompts</h2><p class="sub">${esc(M.ideia)} Você pode editar um prompt aqui; "Voltar ao original" desfaz.</p>
+  ${M.passos.map(p=>`<div class="passo"><h3>${String(p.n).padStart(2,"0")} · ${esc(p.titulo)}</h3><p>${esc(p.por_que)}</p><p class="aviso">Onde roda: ${esc(p.onde)}</p>
+    ${p.prompts.map((pr,k)=>{const id=p.id+"-"+k;return `<div class="linha"><b>${esc(pr.nome)}</b><button class="s" data-cpm="${id}">Copiar</button>${P.prompts[id]!=null?`<button class="s" data-rs="${id}">Voltar ao original</button>`:""}</div>
+      <textarea data-ed="${id}" style="min-height:140px;font-family:ui-monospace,monospace;font-size:13px">${esc(P.prompts[id]??pr.texto)}</textarea>`}).join("")}
+    <p class="aviso">Confira: ${esc(p.conferir)}</p></div>`).join("")}`;
+  const orig=id=>{const [pid,k]=[id.slice(0,id.lastIndexOf("-")),+id.slice(id.lastIndexOf("-")+1)];return M.passos.find(p=>p.id===pid).prompts[k].texto};
+  document.querySelectorAll("[data-cpm]").forEach(e=>e.onclick=()=>copia(P.prompts[e.dataset.cpm]??orig(e.dataset.cpm),e));
+  document.querySelectorAll("[data-ed]").forEach(e=>e.oninput=()=>{P.prompts[e.dataset.ed]=e.value;salva()});
+  document.querySelectorAll("[data-rs]").forEach(e=>e.onclick=()=>{delete P.prompts[e.dataset.rs];salva();mostra()});
+}
+carrega();
+</script>
+</body>
+</html>

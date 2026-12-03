@@ -1,0 +1,66 @@
+{
+ "id": "c3",
+ "titulo": "O salto",
+ "lugar": "meio da ponte, um pedaço já caiu no rio",
+ "acao": "Vista de lado: ela salta o buraco e o cachorro salta logo à frente. O salto passa o buraco com folga.",
+ "segundos": 3.0,
+ "quadros": 72,
+ "fps": 24,
+ "lente_mm": 35.0,
+ "camera": {
+  "de": [
+   -9.0,
+   0.0,
+   1.6
+  ],
+  "ate": [
+   -9.0,
+   1.0,
+   1.6
+  ],
+  "olha": [
+   0.0,
+   0.0,
+   1.2
+  ],
+  "olha_ate": [
+   0.0,
+   0.0,
+   1.2
+  ]
+ },
+ "tamanho_do_plano": "médio, de lado",
+ "figurantes": [
+  {
+   "nome": "entregadora",
+   "altura": 1.65,
+   "de": [
+    0.0,
+    -3.2
+   ],
+   "para": [
+    0.0,
+    3.0
+   ],
+   "arco": 0.9
+  },
+  {
+   "nome": "cachorro",
+   "altura": 0.55,
+   "de": [
+    0.4,
+    -2.4
+   ],
+   "para": [
+    0.4,
+    3.8
+   ],
+   "arco": 0.7
+  }
+ ],
+ "arquivos": {
+  "quadro": "c3-quadro.png",
+  "vazio": "c3-vazio.png",
+  "clipe": "c3-clipe/"
+ }
+}

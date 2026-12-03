@@ -1,0 +1,66 @@
+{
+ "id": "c4",
+ "titulo": "Do outro lado",
+ "lugar": "margem segura, sob uma árvore grande",
+ "acao": "Ela se ajoelha sem fôlego e abraça o cachorro. Atrás, a ponte termina de cair.",
+ "segundos": 5.0,
+ "quadros": 120,
+ "fps": 24,
+ "lente_mm": 50.0,
+ "camera": {
+  "de": [
+   0.0,
+   -4.0,
+   1.2
+  ],
+  "ate": [
+   0.0,
+   -3.4,
+   1.2
+  ],
+  "olha": [
+   0.0,
+   0.0,
+   0.8
+  ],
+  "olha_ate": [
+   0.0,
+   0.0,
+   0.8
+  ]
+ },
+ "tamanho_do_plano": "médio, dois personagens",
+ "figurantes": [
+  {
+   "nome": "entregadora",
+   "altura": 1.1,
+   "de": [
+    -0.3,
+    0.0
+   ],
+   "para": [
+    -0.3,
+    0.0
+   ],
+   "arco": 0
+  },
+  {
+   "nome": "cachorro",
+   "altura": 0.55,
+   "de": [
+    0.4,
+    0.1
+   ],
+   "para": [
+    0.4,
+    0.1
+   ],
+   "arco": 0
+  }
+ ],
+ "arquivos": {
+  "quadro": "c4-quadro.png",
+  "vazio": "c4-vazio.png",
+  "clipe": "c4-clipe/"
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "filme": "A ponte (exemplo do kit)",
+ "blender": "4.0.2",
+ "cenas": [
+  "c1",
+  "c2",
+  "c3",
+  "c4"
+ ]
+}

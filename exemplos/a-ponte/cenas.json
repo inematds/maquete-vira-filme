@@ -1,0 +1,431 @@
+{
+ "titulo": "A ponte (exemplo do kit)",
+ "historia": "Uma entregadora e o cachorro dela atravessam a ponte velha da vila antes que a cheia leve a ponte embora.",
+ "resolucao": [
+  1280,
+  720
+ ],
+ "cinza": "#9a9a9a",
+ "personagens": [
+  {
+   "nome": "entregadora",
+   "fatos": [
+    "jaqueta amarela",
+    "mochila térmica vermelha",
+    "cabelo preso, tênis brancos"
+   ]
+  },
+  {
+   "nome": "cachorro",
+   "fatos": [
+    "vira-lata caramelo",
+    "orelha esquerda dobrada",
+    "coleira azul"
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "id": "c1",
+   "titulo": "O aviso",
+   "lugar": "rua de pedra da vila, chuva forte",
+   "acao": "Close no rosto dela ouvindo a sirene. O cachorro late para o lado do rio.",
+   "plano": "close",
+   "segundos": 4,
+   "camera": {
+    "de": [
+     0.0,
+     -3.2,
+     1.6
+    ],
+    "ate": [
+     0.0,
+     -2.8,
+     1.6
+    ],
+    "olha": [
+     0.0,
+     0.0,
+     1.55
+    ],
+    "lente_mm": 85
+   },
+   "figurantes": [
+    {
+     "nome": "entregadora",
+     "altura": 1.65,
+     "cor": "#e8c020",
+     "de": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "nome": "cachorro",
+     "altura": 0.55,
+     "largura": 0.35,
+     "cor": "#c08040",
+     "de": [
+      0.6,
+      0.3
+     ]
+    }
+   ],
+   "cenario": [
+    {
+     "nome": "casa-esq",
+     "pos": [
+      -3.5,
+      3.0,
+      2.5
+     ],
+     "escala": [
+      2.0,
+      2.0,
+      2.5
+     ]
+    },
+    {
+     "nome": "casa-dir",
+     "pos": [
+      3.5,
+      3.5,
+      3.0
+     ],
+     "escala": [
+      2.0,
+      2.0,
+      3.0
+     ]
+    },
+    {
+     "nome": "poste",
+     "tipo": "cilindro",
+     "pos": [
+      1.6,
+      1.0,
+      1.8
+     ],
+     "escala": [
+      0.06,
+      0.06,
+      1.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "titulo": "A corrida até a ponte",
+   "lugar": "fim da rua, a ponte de pedra aparece ao fundo",
+   "acao": "Os dois correm para longe da câmera, rumo à ponte.",
+   "plano": "aberto, de trás",
+   "segundos": 5,
+   "camera": {
+    "de": [
+     0.0,
+     -6.0,
+     3.5
+    ],
+    "ate": [
+     0.0,
+     -3.0,
+     3.0
+    ],
+    "olha": [
+     0.0,
+     8.0,
+     0.5
+    ],
+    "lente_mm": 24
+   },
+   "figurantes": [
+    {
+     "nome": "entregadora",
+     "altura": 1.65,
+     "cor": "#e8c020",
+     "de": [
+      0.0,
+      -1.0
+     ],
+     "para": [
+      0.0,
+      6.0
+     ]
+    },
+    {
+     "nome": "cachorro",
+     "altura": 0.55,
+     "largura": 0.35,
+     "cor": "#c08040",
+     "de": [
+      0.8,
+      -0.5
+     ],
+     "para": [
+      0.8,
+      6.8
+     ]
+    }
+   ],
+   "cenario": [
+    {
+     "nome": "casa-esq",
+     "pos": [
+      -5.0,
+      0.0,
+      3.0
+     ],
+     "escala": [
+      2.0,
+      6.0,
+      3.0
+     ]
+    },
+    {
+     "nome": "casa-dir",
+     "pos": [
+      5.0,
+      0.0,
+      3.0
+     ],
+     "escala": [
+      2.0,
+      6.0,
+      3.0
+     ]
+    },
+    {
+     "nome": "ponte",
+     "pos": [
+      0.0,
+      16.0,
+      0.4
+     ],
+     "escala": [
+      2.0,
+      8.0,
+      0.4
+     ]
+    },
+    {
+     "nome": "mureta-esq",
+     "pos": [
+      -1.9,
+      16.0,
+      1.0
+     ],
+     "escala": [
+      0.1,
+      8.0,
+      0.3
+     ]
+    },
+    {
+     "nome": "mureta-dir",
+     "pos": [
+      1.9,
+      16.0,
+      1.0
+     ],
+     "escala": [
+      0.1,
+      8.0,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "titulo": "O salto",
+   "lugar": "meio da ponte, um pedaço já caiu no rio",
+   "acao": "Vista de lado: ela salta o buraco e o cachorro salta logo à frente. O salto passa o buraco com folga.",
+   "plano": "médio, de lado",
+   "segundos": 3,
+   "camera": {
+    "de": [
+     -9.0,
+     0.0,
+     1.6
+    ],
+    "ate": [
+     -9.0,
+     1.0,
+     1.6
+    ],
+    "olha": [
+     0.0,
+     0.0,
+     1.2
+    ],
+    "lente_mm": 35
+   },
+   "figurantes": [
+    {
+     "nome": "entregadora",
+     "altura": 1.65,
+     "cor": "#e8c020",
+     "de": [
+      0.0,
+      -3.2
+     ],
+     "para": [
+      0.0,
+      3.0
+     ],
+     "arco": 0.9
+    },
+    {
+     "nome": "cachorro",
+     "altura": 0.55,
+     "largura": 0.35,
+     "cor": "#c08040",
+     "de": [
+      0.4,
+      -2.4
+     ],
+     "para": [
+      0.4,
+      3.8
+     ],
+     "arco": 0.7
+    }
+   ],
+   "cenario": [
+    {
+     "nome": "ponte-a",
+     "pos": [
+      0.0,
+      -6.0,
+      -0.2
+     ],
+     "escala": [
+      2.0,
+      4.0,
+      0.2
+     ]
+    },
+    {
+     "nome": "ponte-b",
+     "pos": [
+      0.0,
+      6.0,
+      -0.2
+     ],
+     "escala": [
+      2.0,
+      4.0,
+      0.2
+     ]
+    },
+    {
+     "nome": "rio",
+     "pos": [
+      0.0,
+      0.0,
+      -4.0
+     ],
+     "escala": [
+      30.0,
+      30.0,
+      0.05
+     ],
+     "cor": "#6a7a88"
+    }
+   ],
+   "sem_chao": true
+  },
+  {
+   "id": "c4",
+   "titulo": "Do outro lado",
+   "lugar": "margem segura, sob uma árvore grande",
+   "acao": "Ela se ajoelha sem fôlego e abraça o cachorro. Atrás, a ponte termina de cair.",
+   "plano": "médio, dois personagens",
+   "segundos": 5,
+   "camera": {
+    "de": [
+     0.0,
+     -4.0,
+     1.2
+    ],
+    "ate": [
+     0.0,
+     -3.4,
+     1.2
+    ],
+    "olha": [
+     0.0,
+     0.0,
+     0.8
+    ],
+    "lente_mm": 50
+   },
+   "figurantes": [
+    {
+     "nome": "entregadora",
+     "altura": 1.1,
+     "cor": "#e8c020",
+     "de": [
+      -0.3,
+      0.0
+     ]
+    },
+    {
+     "nome": "cachorro",
+     "altura": 0.55,
+     "largura": 0.35,
+     "cor": "#c08040",
+     "de": [
+      0.4,
+      0.1
+     ]
+    }
+   ],
+   "cenario": [
+    {
+     "nome": "arvore-tronco",
+     "tipo": "cilindro",
+     "pos": [
+      -2.5,
+      2.0,
+      2.0
+     ],
+     "escala": [
+      0.5,
+      0.5,
+      2.0
+     ]
+    },
+    {
+     "nome": "arvore-copa",
+     "tipo": "esfera",
+     "pos": [
+      -2.5,
+      2.0,
+      4.6
+     ],
+     "escala": [
+      2.2,
+      2.2,
+      1.6
+     ]
+    },
+    {
+     "nome": "ponte-caindo",
+     "pos": [
+      3.0,
+      14.0,
+      0.0
+     ],
+     "escala": [
+      1.5,
+      5.0,
+      0.4
+     ],
+     "rot_z": 20
+    }
+   ]
+  }
+ ]
+}
