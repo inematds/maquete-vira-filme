@@ -4,6 +4,8 @@
 
 [![maquete-vira-filme](guia/assets/banner.jpg)](https://inematds.github.io/maquete-vira-filme/guia/)
 
+🎬 Vídeo: https://www.youtube.com/watch?v=tTUd_Y7pAh8 · Short: https://youtube.com/shorts/EzEQDT69E0g
+
 ## O que é
 
 **Você quer um filme de IA em que o personagem tenha o mesmo rosto em todas as cenas e a câmera fique onde você mandou.**

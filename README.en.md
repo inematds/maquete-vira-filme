@@ -4,6 +4,8 @@
 
 [![maquete-vira-filme](guia/assets/banner-en.jpg)](https://inematds.github.io/maquete-vira-filme/guia/en/)
 
+🎬 Video: https://www.youtube.com/watch?v=tTUd_Y7pAh8 · Short: https://youtube.com/shorts/EzEQDT69E0g
+
 ## What it is
 
 **You want an AI film where the character has the same face in every scene and the camera stays where you put it.**
