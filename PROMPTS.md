@@ -47,6 +47,12 @@ Foco nítido, muito detalhe, pele natural. Sem texto, sem rótulos, sem bordas, 
 Ficha de referência fotográfica de UM [espécie e raça], o MESMO animal das fotos anexadas, mostrado três vezes num fundo liso cinza-claro, luz suave: (1) corpo inteiro de lado, parado, com o rabo inteiro no quadro; (2) corpo inteiro de frente; (3) close grande do focinho. Igual às fotos: [cores da pelagem, manchas, orelhas, rabo, coleira]. Idêntico nas três vistas. Foco nítido. Sem texto, sem rótulos, sem objetos.
 ```
 
+### Ficha de produto ou mascote da marca
+
+```text
+Ficha de referência fotográfica do MESMO [produto ou mascote] das fotos anexadas, mostrado quatro vezes lado a lado no mesmo tamanho, num fundo liso cinza-claro de estúdio, luz suave: de frente, três-quartos, de lado e de trás. Igual às fotos: [formato, cores exatas, materiais, rótulo ou detalhes que não podem mudar]. Idêntico nas quatro vistas. Foco nítido. Sem texto novo, sem outros objetos.
+```
+
 ### Ficha de criatura inventada
 
 ```text
