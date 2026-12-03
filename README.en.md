@@ -2,7 +2,7 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-<!-- BANNER: entra guia/assets/banner.jpg quando a arte sair -->
+[![maquete-vira-filme](guia/assets/banner-en.jpg)](https://inematds.github.io/maquete-vira-filme/guia/en/)
 
 ## What it is
 
