@@ -98,7 +98,7 @@ function cenas(){
   $("#tela").innerHTML=`<h2>Cenas</h2><p class="sub">${P.cenas.length} cenas · ${tot} s no total. Cada cena: o quadro cinza da maquete e a foto do lugar. Aprove a lista toda antes de gerar qualquer vídeo.</p>
   ${P.cenas.map((c,i)=>`<div class="cartao" style="margin-bottom:14px">
     <div class="linha"><span class="selo ${c.aprovada?"ok":""}">${i+1}</span><input style="flex:1" value="${esc(c.titulo)}" data-c="titulo" data-i="${i}" aria-label="título">
-    <input style="width:90px" value="${esc(c.plano||"")}" placeholder="plano" data-c="plano" data-i="${i}" aria-label="plano">
+    <input style="width:160px" value="${esc(c.plano||"")}" placeholder="plano" data-c="plano" data-i="${i}" aria-label="plano">
     <input type="number" style="width:70px" min="1" max="10" value="${c.segundos||5}" data-c="segundos" data-i="${i}" aria-label="segundos"> s
     <label><input type="checkbox" data-apr="${i}" ${c.aprovada?"checked":""}> aprovada</label>
     <button class="s" data-mv="${i}" data-d="-1" aria-label="subir">↑</button><button class="s" data-mv="${i}" data-d="1" aria-label="descer">↓</button></div>
