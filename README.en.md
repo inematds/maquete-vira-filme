@@ -25,6 +25,27 @@ You decide and approve; Claude Code or Codex writes the code and runs Blender. F
 Read the repository https://github.com/inematds/maquete-vira-filme (README, PROMPTS.md, blender/maquete.py and exemplos/a-ponte/cenas.json). Check that Blender and ffmpeg are installed and tell me the versions. Run the tests (python3 -m unittest discover -s testes). Then ask me for the story of my film in one sentence and the scenes, write my cenas.json, run valida_cenas.py and the model with --escala 0.5, and show me one frame of each scene. WAIT for my OK before generating clips. Do not install or download anything without my yes.
 ```
 
+## What’s in the kit
+
+This kit helps you plan your AI film before paying for the clips: you get the camera right in a gray mockup and take the same character sheet into every request. Here’s what you get:
+
+**The main pieces**
+
+- **[Gray mockup builder](blender/maquete.py)**: builds each scene in Blender with the camera and dummies, and saves one frame with them, one empty, and, if you ask, the movement.
+- **[Scene check](ferramentas/valida_cenas.py)**: checks the scene list before Blender: length of 3 to 6 s, identical shots in a row, and a missing close-up at the start.
+- **[12 steps with ready-made requests (in Portuguese)](PROMPTS.md)**: brings the texts to copy and fill in, from the character sheet to the sound and the voice, with what to check at each step.
+- **[Film Studio](estudio/index.html)**: opens a screen in your browser to keep sheets, scenes, first frames A and B, and clips, and to copy the requests.
+- **[Motion and cut check](ferramentas/filme.py)**: puts frames from the mockup and the clip in the same image, and shows the end of one clip next to the start of the next.
+- **[Assembly and sound](ferramentas/filme.py)**: joins the clips in the order of the list and mixes your soundtrack with your effects, at the volume and the second you marked.
+
+**What comes with it**
+
+- **[Example film in 4 scenes](exemplos/a-ponte/cenas.json)**: shows a scene list already filled in, with camera, dummies, and set, for your AI to follow the same format.
+- **[Example mockup already built](prova/a-ponte)**: shows what comes out of Blender: the frames, the empty frames, the data for each scene, and the gray clips.
+- **[Two images made from the mockup](prova/ia)**: shows the photo of a place and a first frame created by AI from the example's gray frames.
+- **[List of limits (in Portuguese)](LIMITES.md)**: says what was tested and what was not, such as the clips in the video generator and the voice with the mouth in sync.
+- **[17 automatic tests](testes/test_filme.py)**: checks on your computer whether the tools, the Film Studio, and the mockup work, without spending on a generator.
+
 ## The process, from start to finish
 
 | # | step | command | who does it |

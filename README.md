@@ -25,6 +25,27 @@ Você decide e aprova; quem escreve o código e roda o Blender é o Claude Code 
 Leia o repositório https://github.com/inematds/maquete-vira-filme (README, PROMPTS.md, blender/maquete.py e exemplos/a-ponte/cenas.json). Confira se o Blender e o ffmpeg estão instalados e me diga as versões. Rode os testes (python3 -m unittest discover -s testes). Depois me pergunte a história do meu filme em uma frase e as cenas, escreva o meu cenas.json, rode o valida_cenas.py e a maquete com --escala 0.5, e me mostre um quadro de cada cena. ESPERE o meu OK antes de gerar clipes. Não instale nem baixe nada sem o meu sim.
 ```
 
+## O que vem no kit
+
+Este kit serve para planejar seu filme de IA antes de pagar pelos clipes: você acerta a câmera numa maquete cinza e leva a mesma ficha do personagem em todo pedido. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Montador da maquete cinza](blender/maquete.py)**: monta cada cena no Blender com câmera e bonecos, e salva um quadro com eles, um vazio e, se você pedir, o movimento.
+- **[Conferência das cenas](ferramentas/valida_cenas.py)**: confere a lista de cenas antes do Blender: duração de 3 a 6 s, planos iguais seguidos e falta de close no começo.
+- **[12 passos com pedidos prontos](PROMPTS.md)**: traz os textos para copiar e preencher, da ficha do personagem ao som e à voz, com o que conferir em cada passo.
+- **[Estúdio do filme](estudio/index.html)**: abre no navegador uma tela para guardar fichas, cenas, quadros iniciais A e B e clipes, e copiar os pedidos.
+- **[Conferência de movimento e emendas](ferramentas/filme.py)**: põe quadros da maquete e do clipe na mesma imagem, e mostra o fim de um clipe ao lado do começo do outro.
+- **[Montagem e som](ferramentas/filme.py)**: junta os clipes na ordem da lista e mistura a sua trilha com os seus efeitos, no volume e no segundo que você marcou.
+
+**O que vem junto**
+
+- **[Filme de exemplo em 4 cenas](exemplos/a-ponte/cenas.json)**: mostra uma lista de cenas já preenchida, com câmera, bonecos e cenário, para a sua IA seguir o mesmo formato.
+- **[Maquete do exemplo já pronta](prova/a-ponte)**: mostra o que sai do Blender: os quadros, os quadros vazios, os dados de cada cena e os clipes cinzas.
+- **[Duas imagens feitas a partir da maquete](prova/ia)**: mostra a foto de um lugar e um quadro inicial criados por IA a partir dos quadros cinzas do exemplo.
+- **[Lista de limites](LIMITES.md)**: diz o que foi testado e o que não foi, como os clipes no gerador de vídeo e a voz com a boca sincronizada.
+- **[17 testes automáticos](testes/test_filme.py)**: confere no seu computador se as ferramentas, o Estúdio e a maquete funcionam, sem gastar com gerador.
+
 ## O processo, do início ao fim
 
 | # | passo | comando | quem faz |
