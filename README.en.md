@@ -25,6 +25,14 @@ You decide and approve; Claude Code or Codex writes the code and runs Blender. F
 Read the repository https://github.com/inematds/maquete-vira-filme (README, PROMPTS.md, blender/maquete.py and exemplos/a-ponte/cenas.json). Check that Blender and ffmpeg are installed and tell me the versions. Run the tests (python3 -m unittest discover -s testes). Then ask me for the story of my film in one sentence and the scenes, write my cenas.json, run valida_cenas.py and the model with --escala 0.5, and show me one frame of each scene. WAIT for my OK before generating clips. Do not install or download anything without my yes.
 ```
 
+## How much it costs
+
+The guide, the kit, and Blender are free. You need a paid Claude or ChatGPT plan, and you pay separately for the video generator and, if it isn't included in your plan, the image generator. The kit doesn't charge per use, but the generator may charge per clip: check the price on the official site.
+
+- **🧠 AI:** Claude Code or Codex writes the scene list, runs the commands, and lists the sounds. If you generate images through ChatGPT or Codex, they also count against your plan's limit.
+- **⚙️ Software, no AI:** The mockup in Blender, the scene checks, the editing, the sound, and the Film Studio run on your computer. Redoing them doesn't use any AI.
+- **🔌 External service:** The kit doesn't call any API. You use the video generator on your own and, if you want, a separate image generator. They may charge per use: check the official site.
+
 ## What’s in the kit
 
 This kit helps you plan your AI film before paying for the clips: you get the camera right in a gray mockup and take the same character sheet into every request. Here’s what you get:

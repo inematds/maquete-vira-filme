@@ -25,6 +25,14 @@ Tú decides y apruebas; quien escribe el código y corre Blender es Claude Code 
 Lee el repositorio https://github.com/inematds/maquete-vira-filme (README, PROMPTS.md, blender/maquete.py y exemplos/a-ponte/cenas.json). Verifica que Blender y ffmpeg estén instalados y dime las versiones. Corre las pruebas (python3 -m unittest discover -s testes). Después pregúntame la historia de mi película en una frase y las escenas, escribe mi cenas.json, corre valida_cenas.py y la maqueta con --escala 0.5, y muéstrame un cuadro de cada escena. ESPERA mi OK antes de generar clips. No instales ni descargues nada sin mi sí.
 ```
 
+## Cuánto cuesta
+
+La guía, el kit y Blender son gratis. Necesitas un plan de pago de Claude o de ChatGPT y pagas aparte el generador de video y, si no viene en tu plan, el de imagen. El kit no cobra por uso, pero el generador puede cobrar por clip: revisa el precio en el sitio oficial.
+
+- **🧠 IA:** Claude Code o Codex escribe la lista de escenas, corre los comandos y lista los sonidos. Si generas imágenes con ChatGPT o Codex, también gastan el límite del plan.
+- **⚙️ Programa, sin IA:** La maqueta en Blender, la revisión de las escenas, el montaje, el sonido y el Estúdio do filme corren en tu computadora. Rehacer no gasta IA.
+- **🔌 Servicio externo:** El kit no llama a ninguna API. Usas por fuera el generador de video y, si quieres, otro de imagen. Pueden cobrar por uso: revísalo en el sitio oficial.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a planear tu película de IA antes de pagar por los clips: ajustas la cámara en una maqueta gris y llevas la misma ficha del personaje en cada pedido. Para eso, recibes lo siguiente:
